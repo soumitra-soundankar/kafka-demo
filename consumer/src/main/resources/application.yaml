@@ -1,0 +1,25 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: kafka-demo
+  kafka:
+    bootstrap-servers: localhost:9092
+    topics:
+      payment-events: payment-event
+    consumer:
+      group-id: payment-notify-event-group
+      auto-offset-reset: earliest
+      key-serializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      enable-auto-commit: false
+      properties:
+        specific:
+          avro:
+            reader: true
+    listener:
+      ack-mode: manual
+    properties:
+      schema:
+        registry:
+          url: http://localhost:8081

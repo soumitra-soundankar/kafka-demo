@@ -1,8 +1,8 @@
-package com.nft.kafka_demo.controller;
+package com.nft.kafka_demo.producer.contoller;
 
 import com.nft.kafka_demo.avro.PaymentEvent;
-import com.nft.kafka_demo.event.PaymentRecord;
-import com.nft.kafka_demo.service.ProducerService;
+import com.nft.kafka_demo.producer.event.PaymentRecord;
+import com.nft.kafka_demo.producer.service.ProducerService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,7 +25,7 @@ public class MessagePublisherController {
                 .setAction(message.action())
                 .setTimestamp(System.currentTimeMillis())
                 .build();
-        producerService.sendMessage("my-first-topic", paymentEvent);
+        producerService.sendMessage("payment-event", paymentEvent);
         return "Message sent to Kafka";
     }
 }

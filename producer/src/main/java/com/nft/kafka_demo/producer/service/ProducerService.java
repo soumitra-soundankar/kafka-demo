@@ -1,8 +1,9 @@
-package com.nft.kafka_demo.service;
+package com.nft.kafka_demo.producer.service;
 
 import com.nft.kafka_demo.avro.PaymentEvent;
-import com.nft.kafka_demo.template.CustomKafkaTemplate;
+
 import org.springframework.stereotype.Service;
+import com.nft.kafka_demo.producer.template.CustomKafkaTemplate;
 
 @Service
 public class ProducerService {
@@ -15,7 +16,7 @@ public class ProducerService {
     }
 
     public void sendMessage(String topicName, PaymentEvent paymentEvent) {
-        kafkaTemplate.sendMessage(topicName, paymentEvent);
+        kafkaTemplate.sendMessage(topicName, "Initiate", paymentEvent);
     }
 
 }
